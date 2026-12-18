@@ -382,7 +382,7 @@ document.getElementById('fincp').addEventListener('click',()=>{const i=document.
  if(d){const p=d.split('-'),i=+p[0];if(Number.isInteger(i)&&i>=0&&i<=4){nBig=Math.max(3,Math.min(MAXN,parseInt(p[1])||3));build(i);
   for(const q of (p[2]||'').split('_').filter(Boolean)){const [id,t,m]=q.split('.');const sl=SL.find(x=>x.id===id);if(sl&&VT[t])setOpening(sl,t,m==='v'?'vano':'vent')}
   ok=true}}
- if(!ok)build(4)})();
+ if(!ok)build(0)})();
 capPos();
 (function loop(){requestAnimationFrame(loop);O.update();if(needs>0){R.render(S,C);if(editing)placeMarkers();needs--}})();
 }
