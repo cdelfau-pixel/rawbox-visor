@@ -60,7 +60,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--mute);font-s
 <small style="color:var(--mute);font-size:13px">Arrastra para rotar, rueda o pellizco para acercar.</small>
 </div>
 <div class="box"><h2>Valor de referencia</h2><table>
-<tr><td>Cerrado</td><td>desde 176,4 UF*</td></tr><tr><td>Esquinero</td><td>desde 161,6 UF*</td></tr><tr><td>Intermedio</td><td>desde 146,9 UF*</td></tr></table>
+<tr><td>Cerrado</td><td>176,4 UF*</td></tr><tr><td>Esquinero</td><td>161,6 UF*</td></tr><tr><td>Intermedio</td><td>146,9 UF*</td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">*Valores referenciales, netos + IVA, entregado en fábrica (Lo Boza, Pudahuel). No incluyen flete, fundaciones, montaje, ventanas ni instalaciones. Sujetos a cotización formal y a variación de la UF y de los materiales. CLP aproximado con UF de $41.566.</small></div>
 <div class="box"><h2>Sistema constructivo</h2><table>
 <tr><td>Tarima pino IP 45×185, terciado estructural 15, TechShield, forro LAP</td><td>21,1 cm</td></tr>
@@ -151,7 +151,7 @@ function build(i){
  C.position.set(-r*0.95,-r*1.15,r*0.62);O.target.set(0,0,mx[2]*0.38);O.update();
  const t=cb.map(k=>k[0]),uf=t.reduce((s,k)=>s+PRICE[k],0);
  const cnt=k=>t.filter(q=>q===k).length;
- document.getElementById('uf').textContent=`Desde ${fmt(uf,1)} UF + IVA*`;
+ document.getElementById('uf').textContent=`${fmt(uf,1)} UF + IVA*`;
  const m2=mx[0]*mx[1]/1e6;document.getElementById('clp').textContent=`${fmt(uf/m2,2)} UF/m² · ≈ $${fmt(Math.round(uf*UF/1e5)/10,1)} millones`;
  document.getElementById('det').textContent=(t.length===1?LBL[t[0]]:['c','e','i'].filter(cnt).map(k=>`${cnt(k)} ${LBL[k]}${cnt(k)>1?(k==='i'?'s':'s'):''}`).join(' + '))+` · ${fmt(m2,1)} m² · en fábrica`;
  document.querySelectorAll('#seg button[data-i]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
