@@ -112,7 +112,7 @@ function texfor(n){
  if(/terciado/.test(n))return['terciado',1200,0.6];
  if(/EPS/.test(n)&&!/OSB/.test(n))return['eps',300,0.95];
  if(/Membrana/.test(n))return['membrana',400,0.95];
- if(/OSB|TechShield/.test(n))return['osb',600,0.8];
+ if(/OSB|TechShield|I-Joist/i.test(n))return['osb',600,0.8];
  if(/pino|Bastidor|Parrilla|I-Joist/i.test(n))return['pino',600,0.65];
  return null}
 const mats={},tiles={},hidden=new Set();
