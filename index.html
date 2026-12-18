@@ -77,7 +77,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--mute);font-s
 <tr><td>Cerrado</td><td>176,4 UF*</td></tr><tr><td>Esquinero</td><td>161,6 UF*</td></tr><tr><td>Intermedio</td><td>146,9 UF*</td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">*Valores referenciales, netos + IVA, entregado en fábrica (Lo Boza, Pudahuel). No incluyen flete, fundaciones, montaje ni instalaciones. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Sujetos a cotización formal y a variación de la UF y de los materiales. CLP aproximado con UF de $41.566.</small></div>
 <div class="box"><h2>Ventanas y puertas</h2><table>
-<tr><td>Ventana 60×90</td><td></td></tr><tr><td>Ventana 80×190</td><td></td></tr><tr><td>Ventanal 236×225 (solo muro largo)</td><td></td></tr><tr><td>Puerta PVC 90×225</td><td></td></tr></table>
+<tr><td>Ventana 60×90</td><td></td></tr><tr><td>Ventana 80×190</td><td></td></tr><tr><td>Ventanal 236×225</td><td></td></tr><tr><td>Puerta PVC 90×225</td><td></td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">En cada vano eliges ventana o puerta instalada, o solo el vano. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Configuración preliminar; tenemos más opciones según tu proyecto.</small></div>
 <div class="box"><h2>Sistema constructivo</h2><table>
 <tr><td>Tarima pino IP 45×185, terciado estructural 15, TechShield, forro LAP</td><td>21,1 cm</td></tr>
@@ -151,21 +151,22 @@ function addBox(B,e){let [m,a,b,s]=e;if(!s){const q=0.6;a=a.map(v=>v-q);b=b.map(
   if(wood(m)&&ext[pa[1]]>ext[pa[0]])pa=[pa[1],pa[0]];
   for(const t of [[0,1,2],[0,2,3]])for(const i of t){B.P.push(...p[i]);B.N.push(...n);B.U.push(p[i][pa[0]]/tl,p[i][pa[1]]/tl)}}}
 let grp=null,cur=4,size=[0,0,0];
-function build(i){
+function build(i,keep){
  if(grp){S.remove(grp);grp.traverse(o=>o.geometry&&o.geometry.dispose())}
  grp=new THREE.Group();cur=i;const cb=combo(i),mx=[0,0,0],bk={};
  const els=[];cb.forEach((k,j)=>{const dy=j*D.W;for(const e of D.mods[k])els.push(shift(e,dy));if(j>0)for(const e of D.joint)els.push(shift(e,dy))});
- for(const e of els){const k=e[0]+'|'+pack(e);
+ if(!keep){OPN={};mkSlots(cb)}
+ for(const e of cutOps(els)){const k=e[0]+'|'+pack(e);
   (bk[k]=bk[k]||{m:e[0],pk:pack(e),P:[],N:[],U:[]});addBox(bk[k],e);for(let j=0;j<3;j++)mx[j]=Math.max(mx[j],e[2][j])}
  for(const b of Object.values(bk)){const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(b.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.U,2));
   const me=new THREE.Mesh(g,mats[b.m]);me.castShadow=me.receiveShadow=true;me.userData={pk:b.pk};grp.add(me)}
- addMarks(cb);OPN={};og=null;mkSlots(cb);mkMarkers();
+ addMarks(cb);og=null;if(!keep)mkMarkers();
  size=mx;grp.position.set(-mx[0]/2,-mx[1]/2,0);S.add(grp);
- const r0=Math.hypot(mx[0],mx[1],mx[2]),asp=view.clientWidth/Math.max(1,view.clientHeight),r=r0*(asp<1.2?Math.min(2.2,1.2/asp):1);
+ if(!keep){const r0=Math.hypot(mx[0],mx[1],mx[2]),asp=view.clientWidth/Math.max(1,view.clientHeight),r=r0*(asp<1.2?Math.min(2.2,1.2/asp):1);
  sun.position.set(r0*0.7,-r0*1.3,r0*1.4);sun.target.position.set(0,0,0);
  const sc=sun.shadow.camera;sc.left=sc.bottom=-r0;sc.right=sc.top=r0;sc.near=10;sc.far=r0*8;sc.updateProjectionMatrix();
- C.position.set(-r*0.95,-r*1.15,r*0.62);O.target.set(0,0,mx[2]*0.38);O.update();
+ C.position.set(-r*0.95,-r*1.15,r*0.62);O.target.set(0,0,mx[2]*0.38);O.update()}
  const t=cb.map(k=>k[0]),uf=t.reduce((s,k)=>s+PRICE[k],0);
  const cnt=k=>t.filter(q=>q===k).length;
  const m2=mx[0]*mx[1]/1e6;PB={uf,m2,det:(t.length===1?LBL[t[0]]:['c','e','i'].filter(cnt).map(k=>`${cnt(k)} ${LBL[k]}${cnt(k)>1?(k==='i'?'s':'s'):''}`).join(' + '))+` · ${fmt(m2,1)} m² · en fábrica`};
@@ -205,24 +206,37 @@ function mkSlots(cb){SL=[];cb.forEach((t,k)=>{const y0=k*W,u=unW(cb,k);
  const add=(f,c,lg)=>SL.push({id:k+f+Math.round(c),k,f,c,lg,wall:k+f});
  for(const f of ['S','N'])if(!u.includes(f))for(const c of [1500,3060,4620])add(f,c,true);
  add('W',y0+W/2,false);add('E',y0+W/2,false)})}
-const MV={void:new THREE.MeshBasicMaterial({color:0x1a1613}),rev:new THREE.MeshStandardMaterial({color:0xcdb48e,roughness:.8}),fr:new THREE.MeshStandardMaterial({color:0x080808,roughness:.75,envMapIntensity:.12}),dl:new THREE.MeshStandardMaterial({color:0x121212,roughness:.7,envMapIntensity:.15}),gl:new THREE.MeshStandardMaterial({color:0x10161b,roughness:.12,metalness:.2,envMapIntensity:.7}),hd:new THREE.MeshStandardMaterial({color:0xc9c4bc,roughness:.3,metalness:.8})};
+const MV={void:new THREE.MeshBasicMaterial({color:0x0f0d0b,toneMapped:false}),rev:new THREE.MeshStandardMaterial({color:0xcdb48e,roughness:.8}),fr:new THREE.MeshStandardMaterial({color:0x080808,roughness:.75,envMapIntensity:.12}),dl:new THREE.MeshStandardMaterial({color:0x0c0c0c,roughness:.9,envMapIntensity:.1}),gl:new THREE.MeshStandardMaterial({color:0x2a3540,roughness:.05,metalness:0,transparent:true,opacity:.32,depthWrite:false,envMapIntensity:1.2}),hd:new THREE.MeshStandardMaterial({color:0xc9c4bc,roughness:.3,metalness:.8})};
 function wbox(sl,a0,a1,d0,d1,z0,z1,mat){const y0=sl.k*W;let x0,x1,yA,yB;
  if(sl.f==='S'){x0=a0;x1=a1;yA=y0+d0;yB=y0+d1}else if(sl.f==='N'){x0=a0;x1=a1;yA=y0+W-d1;yB=y0+W-d0}
  else if(sl.f==='W'){yA=a0;yB=a1;x0=d0;x1=d1}else{yA=a0;yB=a1;x0=L-d1;x1=L-d0}
  const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,yB-yA,z1-z0),mat);m.position.set((x0+x1)/2,(yA+yB)/2,(z0+z1)/2);m.receiveShadow=true;return m}
+function wel(sl,a0,a1,d0,d1,z0,z1,m){const y0=sl.k*W;let x0,x1,yA,yB;
+ if(sl.f==='S'){x0=a0;x1=a1;yA=y0+d0;yB=y0+d1}else if(sl.f==='N'){x0=a0;x1=a1;yA=y0+W-d1;yB=y0+W-d0}
+ else if(sl.f==='W'){yA=a0;yB=a1;x0=d0;x1=d1}else{yA=a0;yB=a1;x0=L-d1;x1=L-d0}
+ return [m,[x0,yA,z0],[x1,yB,z1]]}
+function cutOps(els){let out=els;
+ for(const sl of SL){const op=OPN[sl.id];if(!op)continue;const v=VT[op.t],a0=sl.c-v.w/2,a1=sl.c+v.w/2,z0=ZF+v.s,z1=z0+v.h,h=wel(sl,a0,a1,-5,95,z0,z1,''),HA=h[1],HB=h[2],nx=[];
+  for(const e of out){if(e[3]||!(e[1][0]<HB[0]&&e[2][0]>HA[0]&&e[1][1]<HB[1]&&e[2][1]>HA[1]&&e[1][2]<HB[2]&&e[2][2]>HA[2])){nx.push(e);continue}
+   const p=e[1].slice(),q=e[2].slice();
+   for(let ax=0;ax<3;ax++){if(p[ax]<HA[ax]){const qb=q.slice();qb[ax]=HA[ax];nx.push([e[0],p.slice(),qb]);p[ax]=HA[ax]}
+    if(q[ax]>HB[ax]){const pa=p.slice();pa[ax]=HB[ax];nx.push([e[0],pa,q.slice()]);q[ax]=HB[ax]}}}
+  const fb='Bastidor pino 2x3',t=41;
+  nx.push(wel(sl,a0,a0+t,11.1,78.9,z0,z1,fb),wel(sl,a1-t,a1,11.1,78.9,z0,z1,fb),wel(sl,a0+t,a1-t,11.1,78.9,z1-t,z1,fb));
+  if(v.s>0)nx.push(wel(sl,a0+t,a1-t,11.1,78.9,z0,z0+t,fb));
+  out=nx}
+ return out}
 function drawOpenings(){if(og){grp.remove(og);og.traverse(o=>o.geometry&&o.geometry.dispose())}
  og=new THREE.Group();og.userData={pk:'muros'};
- for(const sl of SL){const op=OPN[sl.id];if(!op)continue;const v=VT[op.t],a0=sl.c-v.w/2,a1=sl.c+v.w/2,z0=ZF+v.s,z1=z0+v.h,r=22,add=m=>og.add(m);
-  if(op.m==='vano'){
-   add(wbox(sl,a0,a1,-1.5,91.5,z0,z1,MV.void));
-   add(wbox(sl,a0,a0+r,-2.5,92.5,z0,z1,MV.rev));add(wbox(sl,a1-r,a1,-2.5,92.5,z0,z1,MV.rev));add(wbox(sl,a0,a1,-2.5,92.5,z1-r,z1,MV.rev));
-   if(v.s>0)add(wbox(sl,a0,a1,-2.5,92.5,z0,z0+r,MV.rev));
-  }else{const f=55,o=-26,p=v.door?MV.dl:MV.gl;
-   add(wbox(sl,a0,a1,-4,-1.5,z0,z1,p));add(wbox(sl,a0,a1,91.5,94,z0,z1,p));
-   add(wbox(sl,a0,a0+f,o,-1.5,z0,z1,MV.fr));add(wbox(sl,a1-f,a1,o,-1.5,z0,z1,MV.fr));add(wbox(sl,a0,a1,o,-1.5,z1-f,z1,MV.fr));
-   if(v.door)add(wbox(sl,a1-f-110,a1-f-85,o-30,o,z0+850,z0+1500,MV.hd));
-   else{add(wbox(sl,a0,a1,o,-1.5,z0,z0+f,MV.fr));if(v.w>=2000)add(wbox(sl,sl.c-f/2,sl.c+f/2,o,-1.5,z0,z1,MV.fr));
-    if(v.s>0)add(wbox(sl,a0-25,a1+25,-50,-1.5,z0-28,z0,MV.fr))}}}
+ for(const sl of SL){const op=OPN[sl.id];if(!op||op.m==='vano')continue;const v=VT[op.t],a0=sl.c-v.w/2,a1=sl.c+v.w/2,z0=ZF+v.s,z1=z0+v.h,f=55,add=m=>og.add(m);
+  add(wbox(sl,a0,a0+f,18,72,z0,z1,MV.fr));add(wbox(sl,a1-f,a1,18,72,z0,z1,MV.fr));add(wbox(sl,a0+f,a1-f,18,72,z1-f,z1,MV.fr));
+  if(v.door){add(wbox(sl,a0+f,a1-f,38,76,z0,z1-f,MV.dl));
+   const hx=a1-f-75,hz=z0+1000;for(const sg of [-1,1]){const D0=sg<0?38:76,dd=(p,q)=>sg<0?[D0-q,D0-p]:[D0+p,D0+q];const A=dd(0,12),B=dd(12,48),Cc=dd(48,62);
+    add(wbox(sl,hx-18,hx+18,A[0],A[1],hz-70,hz+70,MV.hd));add(wbox(sl,hx-9,hx+9,B[0],B[1],hz-9,hz+9,MV.hd));add(wbox(sl,hx-140,hx+9,Cc[0],Cc[1],hz-11,hz+11,MV.hd))}}
+  else{add(wbox(sl,a0+f,a1-f,18,72,z0,z0+f,MV.fr));
+   if(v.w>=2000){add(wbox(sl,sl.c-f/2,sl.c+f/2,18,72,z0+f,z1-f,MV.fr));add(wbox(sl,a0+f,sl.c-f/2,44,47,z0+f,z1-f,MV.gl));add(wbox(sl,sl.c+f/2,a1-f,44,47,z0+f,z1-f,MV.gl))}
+   else add(wbox(sl,a0+f,a1-f,44,47,z0+f,z1-f,MV.gl));
+   if(v.s>0)add(wbox(sl,a0-25,a1+25,-45,14,z0-28,z0,MV.fr))}}
  grp.add(og);refresh();updPrice()}
 function updPrice(){const ops=Object.values(OPN),uf=PB.uf;
  document.getElementById('uf').textContent=`${fmt(uf,1)} UF + IVA*`;
@@ -243,17 +257,17 @@ function placeMarkers(){const w=view.clientWidth,h=view.clientHeight;
   const facing=(C.position.x-_v.x)*p[2]+(C.position.y-_v.y)*p[3]>0;_v.project(C);
   b.style.display=facing&&_v.z<1?'':'none';b.style.transform=`translate(${(_v.x+1)/2*w}px,${(1-_v.y)/2*h}px) translate(-50%,-50%)`})}
 function openMenu(sl,b){const o=OPN[sl.id],cur=o?o.t:'',md=o?o.m:vmode;
- vmenu.innerHTML=`<b>${sl.lg?'Muro largo':'Muro corto'}</b><div class="vseg" role="group" aria-label="Qué incluye"><button type="button" data-m="vent" aria-pressed="${md==='vent'}">Con ventana o puerta</button><button type="button" data-m="vano" aria-pressed="${md==='vano'}">Solo vano</button></div>`+Object.entries(VT).filter(([k,v])=>sl.lg||!v.lg).map(([k,v])=>`<button type="button" class="vt" data-t="${k}" aria-pressed="${cur===k}">${v.n}</button>`).join('')+`<button type="button" class="vt" data-t="" aria-pressed="${!cur}">Sin vano</button>`+(sl.lg?'':'<small>El ventanal de 236 cm no cabe en el muro corto (2,44 m interior).</small>');
+ vmenu.innerHTML=`<b>${sl.lg?'Muro largo':'Muro corto'}</b><div class="vseg" role="group" aria-label="Qué incluye"><button type="button" data-m="vent" aria-pressed="${md==='vent'}">Con ventana o puerta</button><button type="button" data-m="vano" aria-pressed="${md==='vano'}">Solo vano</button></div>`+Object.entries(VT).map(([k,v])=>`<button type="button" class="vt" data-t="${k}" aria-pressed="${cur===k}">${v.n}</button>`).join('')+`<button type="button" class="vt" data-t="" aria-pressed="${!cur}">Sin vano</button>`;
  vmenu.hidden=false;const r=b.getBoundingClientRect(),vr=view.getBoundingClientRect();
  let lft=r.left-vr.left+r.width/2-115,top=r.top-vr.top+r.height+6;lft=Math.max(8,Math.min(vr.width-238,lft));
  if(top+vmenu.offsetHeight>vr.height-8)top=r.top-vr.top-vmenu.offsetHeight-6;top=Math.max(8,top);
  vmenu.style.left=lft+'px';vmenu.style.top=top+'px';
  vmenu.querySelectorAll('.vt').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();setOpening(sl,x.dataset.t,md);vmenu.hidden=true}));
- vmenu.querySelectorAll('.vseg button').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();vmode=x.dataset.m;if(OPN[sl.id]){OPN[sl.id].m=vmode;labelMarkers();drawOpenings()}openMenu(sl,b)}))}
+ vmenu.querySelectorAll('.vseg button').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();vmode=x.dataset.m;if(OPN[sl.id]){OPN[sl.id].m=vmode;labelMarkers();build(cur,true)}openMenu(sl,b)}))}
 document.addEventListener('click',e=>{if(!vmenu.hidden&&!vmenu.contains(e.target))vmenu.hidden=true});
 function setOpening(sl,t,m){if(!t)delete OPN[sl.id];else{const v=VT[t];
   for(const o of SL)if(o!==sl&&o.wall===sl.wall&&OPN[o.id]&&Math.abs(o.c-sl.c)<(v.w+VT[OPN[o.id].t].w)/2+PIER)delete OPN[o.id];
-  OPN[sl.id]={t,m:m||vmode};vmode=m||vmode}labelMarkers();drawOpenings()}
+  OPN[sl.id]={t,m:m||vmode};vmode=m||vmode}labelMarkers();build(cur,true)}
 function setEditing(on){editing=on;vmk.hidden=!on;vpanel.hidden=!on;vmenu.hidden=true;document.documentElement.classList.toggle('editing',on);document.getElementById('edv').setAttribute('aria-pressed',on);needs=2}
 document.getElementById('edv').addEventListener('click',e=>{e.stopPropagation();setEditing(!editing)});
 document.getElementById('vdone').addEventListener('click',()=>setEditing(false));
