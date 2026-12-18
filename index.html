@@ -230,8 +230,8 @@ function drawOpenings(){if(og){grp.remove(og);og.traverse(o=>o.geometry&&o.geome
  og=new THREE.Group();og.userData={pk:'muros'};
  for(const sl of SL){const op=OPN[sl.id];if(!op||op.m==='vano')continue;const v=VT[op.t],a0=sl.c-v.w/2,a1=sl.c+v.w/2,z0=ZF+v.s,z1=z0+v.h,f=55,add=m=>og.add(m);
   add(wbox(sl,a0,a0+f,18,72,z0,z1,MV.fr));add(wbox(sl,a1-f,a1,18,72,z0,z1,MV.fr));add(wbox(sl,a0+f,a1-f,18,72,z1-f,z1,MV.fr));
-  if(v.door){add(wbox(sl,a0+f,a1-f,38,76,z0,z1-f,MV.dl));
-   const hx=a1-f-75,hz=z0+1000;for(const sg of [-1,1]){const D0=sg<0?38:76,dd=(p,q)=>sg<0?[D0-q,D0-p]:[D0+p,D0+q];const A=dd(0,12),B=dd(12,48),Cc=dd(48,62);
+  if(v.door){const sw=100,L0=a0+f,L1=a1-f,T1=z1-f;add(wbox(sl,L0,L0+sw,38,76,z0,T1,MV.fr));add(wbox(sl,L1-sw,L1,38,76,z0,T1,MV.fr));add(wbox(sl,L0+sw,L1-sw,38,76,z0,z0+160,MV.fr));add(wbox(sl,L0+sw,L1-sw,38,76,T1-sw,T1,MV.fr));add(wbox(sl,L0+sw,L1-sw,55,58,z0+160,T1-sw,MV.gl));
+   const hx=L1-sw/2,hz=z0+1000;for(const sg of [-1,1]){const D0=sg<0?38:76,dd=(p,q)=>sg<0?[D0-q,D0-p]:[D0+p,D0+q];const A=dd(0,12),B=dd(12,48),Cc=dd(48,62);
     add(wbox(sl,hx-18,hx+18,A[0],A[1],hz-70,hz+70,MV.hd));add(wbox(sl,hx-9,hx+9,B[0],B[1],hz-9,hz+9,MV.hd));add(wbox(sl,hx-140,hx+9,Cc[0],Cc[1],hz-11,hz+11,MV.hd))}}
   else{add(wbox(sl,a0+f,a1-f,18,72,z0,z0+f,MV.fr));
    if(v.w>=2000){add(wbox(sl,sl.c-f/2,sl.c+f/2,18,72,z0+f,z1-f,MV.fr));add(wbox(sl,a0+f,sl.c-f/2,44,47,z0+f,z1-f,MV.gl));add(wbox(sl,sl.c+f/2,a1-f,44,47,z0+f,z1-f,MV.gl))}
