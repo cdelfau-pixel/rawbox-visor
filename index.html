@@ -103,7 +103,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--mute);font-s
 <tr><td>Cerrado</td><td>176,4 UF*</td></tr><tr><td>Esquinero</td><td>161,6 UF*</td></tr><tr><td>Intermedio</td><td>146,9 UF*</td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">*Valores referenciales, netos + IVA, entregado en fábrica (Lo Boza, Pudahuel). No incluyen flete, fundaciones, montaje ni instalaciones. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Sujetos a cotización formal y a variación de la UF y de los materiales. CLP aproximado con UF de $41.566.</small></div>
 <div class="box"><h2>Ventanas y puertas</h2><table>
-<tr><td>Ventana 60×90</td><td></td></tr><tr><td>Ventana 80×190 (proyectante + fijo)</td><td></td></tr><tr><td>Ventanal corredera 236×225</td><td></td></tr><tr><td>Puerta PVC 90×225</td><td></td></tr></table>
+<tr><td>Ventana: VP-60/90</td><td></td></tr><tr><td>Ventana: VPF-80/190</td><td></td></tr><tr><td>Ventana: VF-100/100</td><td></td></tr><tr><td>Ventana: VC-236/225</td><td></td></tr><tr><td>Puerta PVC 90/225</td><td></td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">En cada vano eliges ventana o puerta instalada, o solo el vano. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Configuración preliminar; tenemos más opciones según tu proyecto.</small></div>
 <div class="box"><h2>Sistema constructivo</h2><table>
 <tr><td>Tarima pino IP 45×185, terciado estructural 15, TechShield, forro LAP</td><td>21,1 cm</td></tr>
@@ -239,7 +239,7 @@ document.getElementById('minus').addEventListener('click',()=>{if(nBig>3){nBig--
 document.querySelectorAll('#seg button[data-i]').forEach(b=>b.addEventListener('click',()=>build(+b.dataset.i)));
 ['pk-techo','pk-muros','pk-piso'].forEach(id=>document.getElementById(id).addEventListener('input',refresh));
 
-const VT={v6:{n:'Ventana 60×90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana 80×190 (proyectante + fijo)',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},vt:{n:'Ventanal corredera 236×225',w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90×225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
+const VT={v6:{n:'Ventana: VP-60/90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana: VPF-80/190',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},f1:{n:'Ventana: VF-100/100',w:1000,h:1000,s:1250},vt:{n:'Ventana: VC-236/225',w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90/225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
 const ZF=211.1,PIER=150;let OPN={},SL=[],vmode='vent',editing=false,og=null,PB={uf:0,m2:1,det:''};
 const unW=(cb,k)=>cb[k]==='i'?['S','N']:cb[k]==='eN'?['N']:cb[k]==='eS'?['S']:[];
 function mkSlots(cb){SL=[];cb.forEach((t,k)=>{const y0=k*W,u=unW(cb,k);
@@ -302,7 +302,7 @@ const vpanel=document.getElementById('vpanel');
 function mkMarkers(){vmk.innerHTML='';vmenu.hidden=true;for(const sl of SL){const b=document.createElement('button');b.type='button';b.className='vm';b.dataset.id=sl.id;
  const y0=sl.k*W;b._p=sl.f==='S'?[sl.c,y0-40,0,-1]:sl.f==='N'?[sl.c,y0+W+40,0,1]:sl.f==='W'?[-40,sl.c,-1,0]:[L+40,sl.c,1,0];
  b.addEventListener('click',e=>{e.stopPropagation();openMenu(sl,b)});vmk.appendChild(b)}labelMarkers();needs=2}
-function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?VT[o.t].n.match(/\d+×\d+/)[0]+(o.m==='vano'?' · vano':''):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?VT[o.t].n+(o.m==='vano'?', solo vano':', instalada')+' (cambiar)':'Agregar ventana o puerta')})}
+function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?VT[o.t].n.match(/([A-Z]+-)?\d+\/\d+/)[0]+(o.m==='vano'?' · vano':''):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?VT[o.t].n+(o.m==='vano'?', solo vano':', instalada')+' (cambiar)':'Agregar ventana o puerta')})}
 const _v=new THREE.Vector3();
 function placeMarkers(){const w=view.clientWidth,h=view.clientHeight;
  vmk.querySelectorAll('.vm').forEach(b=>{const p=b._p;_v.set(p[0],p[1],ZF+1250).add(grp.position);
