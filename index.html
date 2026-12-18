@@ -77,7 +77,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--mute);font-s
 <tr><td>Cerrado</td><td>176,4 UF*</td></tr><tr><td>Esquinero</td><td>161,6 UF*</td></tr><tr><td>Intermedio</td><td>146,9 UF*</td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">*Valores referenciales, netos + IVA, entregado en fábrica (Lo Boza, Pudahuel). No incluyen flete, fundaciones, montaje ni instalaciones. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Sujetos a cotización formal y a variación de la UF y de los materiales. CLP aproximado con UF de $41.566.</small></div>
 <div class="box"><h2>Ventanas y puertas</h2><table>
-<tr><td>Ventana 60×90</td><td></td></tr><tr><td>Ventana 80×190</td><td></td></tr><tr><td>Ventanal 236×225</td><td></td></tr><tr><td>Puerta PVC 90×225</td><td></td></tr></table>
+<tr><td>Ventana 60×90</td><td></td></tr><tr><td>Ventana 80×190 (proyectante + fijo)</td><td></td></tr><tr><td>Ventanal 236×225</td><td></td></tr><tr><td>Puerta PVC 90×225</td><td></td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">En cada vano eliges ventana o puerta instalada, o solo el vano. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Configuración preliminar; tenemos más opciones según tu proyecto.</small></div>
 <div class="box"><h2>Sistema constructivo</h2><table>
 <tr><td>Tarima pino IP 45×185, terciado estructural 15, TechShield, forro LAP</td><td>21,1 cm</td></tr>
@@ -199,7 +199,7 @@ document.getElementById('minus').addEventListener('click',()=>{if(nBig>3){nBig--
 document.querySelectorAll('#seg button[data-i]').forEach(b=>b.addEventListener('click',()=>build(+b.dataset.i)));
 ['pk-techo','pk-muros','pk-piso'].forEach(id=>document.getElementById(id).addEventListener('input',refresh));
 
-const VT={v6:{n:'Ventana 60×90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana 80×190',w:800,h:1900,s:350,pv:3.8,pw:26.6},vt:{n:'Ventanal 236×225',w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90×225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
+const VT={v6:{n:'Ventana 60×90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana 80×190 (proyectante + fijo)',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},vt:{n:'Ventanal 236×225',w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90×225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
 const ZF=211.1,PIER=150;let OPN={},SL=[],vmode='vent',editing=false,og=null,PB={uf:0,m2:1,det:''};
 const unW=(cb,k)=>cb[k]==='i'?['S','N']:cb[k]==='eN'?['N']:cb[k]==='eS'?['S']:[];
 function mkSlots(cb){SL=[];cb.forEach((t,k)=>{const y0=k*W,u=unW(cb,k);
@@ -235,6 +235,8 @@ function drawOpenings(){if(og){grp.remove(og);og.traverse(o=>o.geometry&&o.geome
     add(wbox(sl,hx-18,hx+18,A[0],A[1],hz-70,hz+70,MV.hd));add(wbox(sl,hx-9,hx+9,B[0],B[1],hz-9,hz+9,MV.hd));add(wbox(sl,hx-140,hx+9,Cc[0],Cc[1],hz-11,hz+11,MV.hd))}}
   else{add(wbox(sl,a0+f,a1-f,18,72,z0,z0+f,MV.fr));
    if(v.w>=2000){add(wbox(sl,sl.c-f/2,sl.c+f/2,18,72,z0+f,z1-f,MV.fr));add(wbox(sl,a0+f,sl.c-f/2,44,47,z0+f,z1-f,MV.gl));add(wbox(sl,sl.c+f/2,a1-f,44,47,z0+f,z1-f,MV.gl))}
+   else if(v.pf){const zt=z0+1000;add(wbox(sl,a0+f,a1-f,18,72,zt-f/2,zt+f/2,MV.fr));add(wbox(sl,a0+f,a1-f,44,47,z0+f,zt-f/2,MV.gl));
+    const s0=a0+f,s1=a1-f,u0=zt+f/2,u1=z1-f,k=42;add(wbox(sl,s0,s0+k,22,50,u0,u1,MV.fr));add(wbox(sl,s1-k,s1,22,50,u0,u1,MV.fr));add(wbox(sl,s0+k,s1-k,22,50,u0,u0+k,MV.fr));add(wbox(sl,s0+k,s1-k,22,50,u1-k,u1,MV.fr));add(wbox(sl,s0+k,s1-k,35,38,u0+k,u1-k,MV.gl))}
    else add(wbox(sl,a0+f,a1-f,44,47,z0+f,z1-f,MV.gl));
    if(v.s>0)add(wbox(sl,a0-25,a1+25,-45,14,z0-28,z0,MV.fr))}}
  grp.add(og);refresh();updPrice()}
@@ -250,7 +252,7 @@ const vpanel=document.getElementById('vpanel');
 function mkMarkers(){vmk.innerHTML='';vmenu.hidden=true;for(const sl of SL){const b=document.createElement('button');b.type='button';b.className='vm';b.dataset.id=sl.id;
  const y0=sl.k*W;b._p=sl.f==='S'?[sl.c,y0-40,0,-1]:sl.f==='N'?[sl.c,y0+W+40,0,1]:sl.f==='W'?[-40,sl.c,-1,0]:[L+40,sl.c,1,0];
  b.addEventListener('click',e=>{e.stopPropagation();openMenu(sl,b)});vmk.appendChild(b)}labelMarkers();needs=2}
-function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?VT[o.t].n.split(' ').pop()+(o.m==='vano'?' · vano':''):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?VT[o.t].n+(o.m==='vano'?', solo vano':', instalada')+' (cambiar)':'Agregar ventana o puerta')})}
+function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?VT[o.t].n.match(/\d+×\d+/)[0]+(o.m==='vano'?' · vano':''):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?VT[o.t].n+(o.m==='vano'?', solo vano':', instalada')+' (cambiar)':'Agregar ventana o puerta')})}
 const _v=new THREE.Vector3();
 function placeMarkers(){const w=view.clientWidth,h=view.clientHeight;
  vmk.querySelectorAll('.vm').forEach(b=>{const p=b._p;_v.set(p[0],p[1],ZF+1250).add(grp.position);
