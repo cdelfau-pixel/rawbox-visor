@@ -103,7 +103,7 @@ footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--mute);font-s
 <tr><td>Cerrado</td><td>176,4 UF*</td></tr><tr><td>Esquinero</td><td>161,6 UF*</td></tr><tr><td>Intermedio</td><td>146,9 UF*</td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">*Valores referenciales, netos + IVA, entregado en fábrica (Lo Boza, Pudahuel). No incluyen flete, fundaciones, montaje ni instalaciones. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Sujetos a cotización formal y a variación de la UF y de los materiales. CLP aproximado con UF de $41.566.</small></div>
 <div class="box"><h2>Ventanas y puertas</h2><table>
-<tr><td>Ventana: VP-60/90</td><td></td></tr><tr><td>Ventana: VPF-80/190</td><td></td></tr><tr><td>Ventana: VF-100/100</td><td></td></tr><tr><td>Ventana: VC-236/225</td><td></td></tr><tr><td>Puerta PVC 90/225</td><td></td></tr></table>
+<tr><td>Ventana: VP-60/90</td><td></td></tr><tr><td>Ventana: VPF-80/190</td><td></td></tr><tr><td>Ventana: VC-120/120</td><td></td></tr><tr><td>Ventana: VC-236/225</td><td></td></tr><tr><td>Puerta PVC 90/225</td><td></td></tr></table>
 <small style="color:var(--mute);font-size:13px;display:block;margin-top:6px">En cada vano eliges ventana o puerta instalada, o solo el vano. La integración de vanos y el kit de ventanas y puertas se cotizan por separado. Configuración preliminar; tenemos más opciones según tu proyecto.</small></div>
 <div class="box"><h2>Sistema constructivo</h2><table>
 <tr><td>Tarima pino IP 45×185, terciado estructural 15, TechShield, forro LAP</td><td>21,1 cm</td></tr>
@@ -238,7 +238,7 @@ document.getElementById('minus').addEventListener('click',()=>{if(nBig>3){nBig--
 document.querySelectorAll('#seg button[data-i]').forEach(b=>b.addEventListener('click',()=>build(+b.dataset.i)));
 ['pk-techo','pk-muros','pk-piso'].forEach(id=>document.getElementById(id).addEventListener('input',refresh));
 
-const VT={v6:{n:'Ventana: VP-60/90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana: VPF-80/190',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},f1:{n:'Ventana: VF-100/100',w:1000,h:1000,s:1250},vt:{n:'Ventana: VC-236/225',w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90/225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
+const VT={v6:{n:'Ventana: VP-60/90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana: VPF-80/190',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},c12:{n:'Ventana: VC-120/120',w:1200,h:1200,s:1050,cr:true},vt:{n:'Ventana: VC-236/225',cr:true,w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90/225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
 const ZF=211.1,PIER=150;let OPN={},SL=[],vmode='vano',editing=false,og=null,PB={uf:0,m2:1,det:''};
 const unW=(cb,k)=>cb[k]==='i'?['S','N']:cb[k]==='eN'?['N']:cb[k]==='eS'?['S']:[];
 function mkSlots(cb){SL=[];cb.forEach((t,k)=>{const y0=k*W,u=unW(cb,k);
@@ -276,12 +276,12 @@ function drawOpenings(){if(og){grp.remove(og);og.traverse(o=>o.geometry&&o.geome
   if(v.door){const sw=100,L0=a0+f,L1=a1-f,T1=z1-f;add(wbox(sl,L0,L0+sw,38,76,z0,T1,MV.fr));add(wbox(sl,L1-sw,L1,38,76,z0,T1,MV.fr));add(wbox(sl,L0+sw,L1-sw,38,76,z0,z0+160,MV.fr));add(wbox(sl,L0+sw,L1-sw,38,76,T1-sw,T1,MV.fr));add(wbox(sl,L0+sw,L1-sw,55,58,z0+160,T1-sw,MV.gl));
    const hx=L1-sw/2,hz=z0+1000;for(const sg of [-1,1]){const D0=sg<0?38:76,dd=(p,q)=>sg<0?[D0-q,D0-p]:[D0+p,D0+q];const A=dd(0,12),B=dd(12,48),Cc=dd(48,62);
     add(wbox(sl,hx-18,hx+18,A[0],A[1],hz-70,hz+70,MV.hd));add(wbox(sl,hx-9,hx+9,B[0],B[1],hz-9,hz+9,MV.hd));add(wbox(sl,hx-140,hx+9,Cc[0],Cc[1],hz-11,hz+11,MV.hd))}}
-  else if(v.w>=2000){const rb=35,L0=a0+f,L1=a1-f,T1=z1-f,B0=z0+rb,ov=40,hw=(L1-L0)/2,sw=60;
+  else if(v.cr){const rb=35,L0=a0+f,L1=a1-f,T1=z1-f,B0=z0+rb,ov=40,hw=(L1-L0)/2,sw=60;
    add(wbox(sl,a0+f,a1-f,18,72,z0,z0+rb,MV.fr));add(wbox(sl,L0,L1,44,46,z0+rb,z0+rb+12,MV.hd));
    for(const [s0,s1,d0,d1,hx] of [[L0,L0+hw+ov/2,22,44,L0+hw+ov/2-sw/2],[L1-hw-ov/2,L1,46,68,L1-hw-ov/2+sw/2]]){
     add(wbox(sl,s0,s0+sw,d0,d1,B0,T1,MV.fr));add(wbox(sl,s1-sw,s1,d0,d1,B0,T1,MV.fr));add(wbox(sl,s0+sw,s1-sw,d0,d1,B0,B0+90,MV.fr));add(wbox(sl,s0+sw,s1-sw,d0,d1,T1-sw,T1,MV.fr));
     add(wbox(sl,s0+sw,s1-sw,(d0+d1)/2-1.5,(d0+d1)/2+1.5,B0+90,T1-sw,MV.gl));
-    const hd0=d0<45?d0-14:d1,hd1=d0<45?d0:d1+14;add(wbox(sl,hx-10,hx+10,hd0,hd1,z0+850,z0+1250,MV.hd))}}
+    const hd0=d0<45?d0-14:d1,hd1=d0<45?d0:d1+14;add(wbox(sl,hx-10,hx+10,hd0,hd1,v.s>0?z0+v.h*.35:z0+850,v.s>0?z0+v.h*.65:z0+1250,MV.hd))}}
   else{add(wbox(sl,a0+f,a1-f,18,72,z0,z0+f,MV.fr));
    if(false){}
    else if(v.pf){const zt=z0+1000;add(wbox(sl,a0+f,a1-f,18,72,zt-f/2,zt+f/2,MV.fr));add(wbox(sl,a0+f,a1-f,44,47,z0+f,zt-f/2,MV.gl));
