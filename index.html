@@ -239,7 +239,7 @@ document.querySelectorAll('#seg button[data-i]').forEach(b=>b.addEventListener('
 ['pk-techo','pk-muros','pk-piso'].forEach(id=>document.getElementById(id).addEventListener('input',refresh));
 
 const VT={v6:{n:'Ventana: VP-60/90',w:600,h:900,s:1350,pv:1.3,pw:14.2},v8:{n:'Ventana: VPF-80/190',pf:true,w:800,h:1900,s:350,pv:3.8,pw:26.6},c12:{n:'Ventana: VC-120/120',w:1200,h:1200,s:1050,cr:true},vt:{n:'Ventana: VC-236/225',cr:true,w:2360,h:2250,s:0,pv:13.2,pw:40.1,lg:true},pu:{n:'Puerta PVC 90/225',w:900,h:2250,s:0,pv:5.0,pw:39.0,door:true}};
-const ZF=211.1,PIER=150;let OPN={},SL=[],vmode='vano',editing=false,og=null,PB={uf:0,m2:1,det:''};
+const vnm=(t,m)=>{const v=VT[t];return m==='vano'?`Vano ${v.w/10}×${v.h/10} cm`:v.n};const ZF=211.1,PIER=150;let OPN={},SL=[],vmode='vano',editing=false,og=null,PB={uf:0,m2:1,det:''};
 const unW=(cb,k)=>cb[k]==='i'?['S','N']:cb[k]==='eN'?['N']:cb[k]==='eS'?['S']:[];
 function mkSlots(cb){SL=[];cb.forEach((t,k)=>{const y0=k*W,u=unW(cb,k);
  const add=(f,c,lg)=>SL.push({id:k+f+Math.round(c),k,f,c,lg,wall:k+f});
@@ -300,14 +300,14 @@ const vpanel=document.getElementById('vpanel');
 function mkMarkers(){vmk.innerHTML='';vmenu.hidden=true;for(const sl of SL){const b=document.createElement('button');b.type='button';b.className='vm';b.dataset.id=sl.id;
  const y0=sl.k*W;b._p=sl.f==='S'?[sl.c,y0-40,0,-1]:sl.f==='N'?[sl.c,y0+W+40,0,1]:sl.f==='W'?[-40,sl.c,-1,0]:[L+40,sl.c,1,0];
  b.addEventListener('click',e=>{e.stopPropagation();openMenu(sl,b)});vmk.appendChild(b)}labelMarkers();needs=2}
-function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?VT[o.t].n.match(/([A-Z]+-)?\d+\/\d+/)[0]+(o.m==='vano'?' · vano':''):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?VT[o.t].n+(o.m==='vano'?', solo vano':', instalada')+' (cambiar)':'Agregar ventana o puerta')})}
+function labelMarkers(){vmk.querySelectorAll('.vm').forEach(b=>{const o=OPN[b.dataset.id];b.textContent=o?(o.m==='vano'?vnm(o.t,'vano'):VT[o.t].n.match(/([A-Z]+-)?\d+\/\d+/)[0]):'+';b.classList.toggle('on',!!o);b.setAttribute('aria-label',o?vnm(o.t,o.m)+' (cambiar)':'Agregar ventana o puerta')})}
 const _v=new THREE.Vector3();
 function placeMarkers(){const w=view.clientWidth,h=view.clientHeight;
  vmk.querySelectorAll('.vm').forEach(b=>{const p=b._p;_v.set(p[0],p[1],ZF+1250).add(grp.position);
   const facing=(C.position.x-_v.x)*p[2]+(C.position.y-_v.y)*p[3]>0;_v.project(C);
   b.style.display=facing&&_v.z<1?'':'none';b.style.transform=`translate(${(_v.x+1)/2*w}px,${(1-_v.y)/2*h}px) translate(-50%,-50%)`})}
 function openMenu(sl,b){const o=OPN[sl.id],ot=o?o.t:'',md=o?o.m:vmode;
- vmenu.innerHTML=`<b>${sl.lg?'Muro largo':'Muro corto'}</b><div class="vseg" role="group" aria-label="Qué incluye"><button type="button" data-m="vano" aria-pressed="${md==='vano'}">Solo vano</button><button type="button" data-m="vent" aria-pressed="${md==='vent'}">Añadir ventana / puerta</button></div>`+Object.entries(VT).map(([k,v])=>`<button type="button" class="vt" data-t="${k}" aria-pressed="${ot===k}">${v.n}</button>`).join('')+`<button type="button" class="vt" data-t="" aria-pressed="${!ot}">Sin vano</button>`;
+ vmenu.innerHTML=`<b>${sl.lg?'Muro largo':'Muro corto'}</b><div class="vseg" role="group" aria-label="Qué incluye"><button type="button" data-m="vano" aria-pressed="${md==='vano'}">Solo vano</button><button type="button" data-m="vent" aria-pressed="${md==='vent'}">Añadir ventana / puerta</button></div>`+Object.entries(VT).map(([k,v])=>`<button type="button" class="vt" data-t="${k}" aria-pressed="${ot===k}">${vnm(k,md)}</button>`).join('')+`<button type="button" class="vt" data-t="" aria-pressed="${!ot}">Sin vano</button>`;
  vmenu.hidden=false;const r=b.getBoundingClientRect(),vr=view.getBoundingClientRect();
  let lft=r.left-vr.left+r.width/2-115,top=r.top-vr.top+r.height+6;lft=Math.max(8,Math.min(vr.width-238,lft));
  if(top+vmenu.offsetHeight>vr.height-8)top=r.top-vr.top-vmenu.offsetHeight-6;top=Math.max(8,top);
@@ -335,7 +335,7 @@ function design(){const cb=combo(cur),t=cb.map(k=>k[0]),n=t.length;
  const mods=t.map((k,j)=>n===1?`Módulo ${LBL[k]} · 6,12 × 2,62 m`:`Módulo ${j+1}: ${LBL[k]}`);
  const pos=s=>s.lg?({1500:'izquierda',3060:'centro',4620:'derecha'}[s.c]||'')+` (eje a ${fmt(s.c/1000,2)} m)`:'centro';
  const ops=SL.filter(s=>OPN[s.id]).map(s=>{const o=OPN[s.id],v=VT[o.t];
-  return `${v.n.replace(/ \((.+)\)/,', $1')} (${o.m==='vano'?'solo vano':v.door?'con puerta':'con ventana'}) · ${n>1?`módulo ${s.k+1}, `:''}${WN[s.f]}, ${pos(s)}`});
+  return `${o.m==='vano'?vnm(o.t,'vano'):v.n} · ${n>1?`módulo ${s.k+1}, `:''}${WN[s.f]}, ${pos(s)}`});
  const val=`${fmt(PB.uf,1)} UF + IVA*`,val2=`${fmt(PB.uf/PB.m2,2)} UF/m² · ≈ $${fmt(Math.round(PB.uf*UF/1e5)/10,1)} millones + IVA · ${fmt(PB.m2,1)} m²`;
  return {d,code,conf,mods,ops,val,val2,m2:PB.m2,link:BASE+'?d='+encodeURIComponent(d)}}
 function snap(rear){const p0=C.position.clone();if(rear){const t=O.target;C.position.set(2*t.x-p0.x,2*t.y-p0.y,p0.z);C.lookAt(t)}
