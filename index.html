@@ -277,11 +277,10 @@ function drawOpenings(){if(og){grp.remove(og);og.traverse(o=>o.geometry&&o.geome
    const hx=L1-sw/2,hz=z0+1000;for(const sg of [-1,1]){const D0=sg<0?38:76,dd=(p,q)=>sg<0?[D0-q,D0-p]:[D0+p,D0+q];const A=dd(0,12),B=dd(12,48),Cc=dd(48,62);
     add(wbox(sl,hx-18,hx+18,A[0],A[1],hz-70,hz+70,MV.hd));add(wbox(sl,hx-9,hx+9,B[0],B[1],hz-9,hz+9,MV.hd));add(wbox(sl,hx-140,hx+9,Cc[0],Cc[1],hz-11,hz+11,MV.hd))}}
   else if(v.cr){const rb=35,L0=a0+f,L1=a1-f,T1=z1-f,B0=z0+rb,ov=40,hw=(L1-L0)/2,sw=60;
-   add(wbox(sl,a0+f,a1-f,18,72,z0,z0+rb,MV.fr));add(wbox(sl,L0,L1,44,46,z0+rb,z0+rb+12,MV.hd));
+   add(wbox(sl,a0+f,a1-f,18,72,z0,z0+rb,MV.fr));add(wbox(sl,L0,L1,44,46,z0+rb,z0+rb+12,MV.fr));
    for(const [s0,s1,d0,d1,hx] of [[L0,L0+hw+ov/2,22,44,L0+hw+ov/2-sw/2],[L1-hw-ov/2,L1,46,68,L1-hw-ov/2+sw/2]]){
     add(wbox(sl,s0,s0+sw,d0,d1,B0,T1,MV.fr));add(wbox(sl,s1-sw,s1,d0,d1,B0,T1,MV.fr));add(wbox(sl,s0+sw,s1-sw,d0,d1,B0,B0+90,MV.fr));add(wbox(sl,s0+sw,s1-sw,d0,d1,T1-sw,T1,MV.fr));
-    add(wbox(sl,s0+sw,s1-sw,(d0+d1)/2-1.5,(d0+d1)/2+1.5,B0+90,T1-sw,MV.gl));
-    const hd0=d0<45?d0-14:d1,hd1=d0<45?d0:d1+14;add(wbox(sl,hx-10,hx+10,hd0,hd1,v.s>0?z0+v.h*.35:z0+850,v.s>0?z0+v.h*.65:z0+1250,MV.hd))}}
+    add(wbox(sl,s0+sw,s1-sw,(d0+d1)/2-1.5,(d0+d1)/2+1.5,B0+90,T1-sw,MV.gl));}}
   else{add(wbox(sl,a0+f,a1-f,18,72,z0,z0+f,MV.fr));
    if(false){}
    else if(v.pf){const zt=z0+1000;add(wbox(sl,a0+f,a1-f,18,72,zt-f/2,zt+f/2,MV.fr));add(wbox(sl,a0+f,a1-f,44,47,z0+f,zt-f/2,MV.gl));
